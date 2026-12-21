@@ -1,0 +1,14 @@
+name: paroles-a-trous
+
+services:
+  app:
+    build: .
+    image: paroles-a-trous
+    ports:
+      - "${PORT:-8080}:3000"
+    volumes:
+      - songs:/data
+    restart: unless-stopped
+
+volumes:
+  songs:
